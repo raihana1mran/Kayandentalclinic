@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kayan Dental Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Manrope','sans-serif']},colors:{lime:'#C9E98B',limeSoft:'#E1F2C5',surface:'#F2F2F0',card:'#F5F5F3',line:'#E6E6E4',muted:'#888'}}}}
+</script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:90px}
+body{font-family:'Manrope',sans-serif;background:#fff;color:#171717;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.no-sb::-webkit-scrollbar{display:none}.no-sb{scrollbar-width:none}
+.ph{position:relative;background:
+radial-gradient(circle at 50% 33%,rgba(255,255,255,.38) 0 13%,transparent 14%),
+radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.3) 0 40%,transparent 41%),
+linear-gradient(160deg,var(--a),var(--b));background-size:cover;background-position:center}
+.ph.has{background-size:cover}
+.line-mask{overflow:hidden;display:block}
+.word{display:inline-block;opacity:.18}
+.arrow{width:28px;height:28px;border-radius:9999px;background:#C9E98B;display:flex;align-items:center;justify-content:center;flex:none;transition:transform .3s}
+.group:hover .arrow{transform:scale(1.15) rotate(45deg)}
+.price-row .chev{transition:transform .3s,background .3s}
+.price-row.open .chev{transform:rotate(90deg);background:#C9E98B}
+.price-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.price-row.open .price-body{grid-template-rows:1fr}
+.col-wrap:hover .col-in{animation-play-state:paused}
+::selection{background:#C9E98B}
+[dir=rtl] body{font-family:'Cairo','Manrope',sans-serif}
+@media(min-width:768px){#bento{grid-template-rows:repeat(2,180px)}#bento>:nth-child(1){grid-area:1/1}#bento>:nth-child(2){grid-area:1/2/3/3}#bento>:nth-child(3){grid-area:1/3}#bento>:nth-child(4){grid-area:1/4/2/6}#bento>:nth-child(5){grid-area:2/1}#bento>:nth-child(6){grid-area:2/3}#bento>:nth-child(7){grid-area:2/4}#bento>:nth-child(8){grid-area:2/5}}
+</style>
+</head>
+<body>
+
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-line/60" id="hdr">
+  <div class="hidden md:block border-b border-line/60 text-xs text-muted">
+    <div class="max-w-7xl mx-auto px-6 py-2 flex justify-between">
+      <div class="flex gap-6"><span>245 Harley Street, London</span><span>Daily: 09:00 – 21:00</span></div>
+      <a href="tel:+442079460192" class="text-black font-medium">+44 20 7946 0192</a>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#" aria-label="Kayan Dental Center"><img src="assets/logo.png" alt="Kayan Dental Center" class="h-12 md:h-16 w-auto mix-blend-multiply"></a>
+    <nav class="hidden md:flex items-center gap-1 text-[11px] uppercase tracking-wider font-medium border border-black rounded-full p-1" id="nav">
+      <a href="#services" class="px-5 py-1.5 rounded-full bg-lime">Services</a>
+      <a href="#prices" class="px-5 py-1.5 rounded-full hover:bg-surface">Prices</a>
+      <a href="#doctors" class="px-5 py-1.5 rounded-full hover:bg-surface">Doctors</a>
+      <a href="#reviews" class="px-5 py-1.5 rounded-full hover:bg-surface">Reviews</a>
+      <a href="#articles" class="px-5 py-1.5 rounded-full hover:bg-surface">Articles</a>
+    </nav>
+    <div class="flex items-center gap-2"><button id="lang" type="button" class="h-7 px-3 rounded-full border border-black text-[11px] font-semibold leading-none hover:bg-lime hover:border-lime transition">عربي</button><button id="mbtn" aria-label="Menu" class="md:hidden p-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3.75 9h16.5m-16.5 6.75h16.5" stroke-linecap="round"/></svg></button></div>
+  </div>
+  <div id="mmenu" class="hidden md:hidden border-t border-line bg-white px-6 py-5 space-y-3 text-sm font-medium uppercase tracking-wider">
+    <a class="block" href="#services">Services</a><a class="block" href="#prices">Prices</a><a class="block" href="#doctors">Doctors</a><a class="block" href="#reviews">Reviews</a><a class="block" href="#articles">Articles</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="max-w-7xl mx-auto px-6 pt-8 pb-16 md:pt-12 md:pb-24" id="hero">
+  <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+    <div class="lg:col-span-6 flex flex-col justify-between py-2 order-2 lg:order-1">
+      <div class="space-y-6">
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-light leading-[1.1] tracking-tight">
+          <span class="line-mask"><span class="hl block">Your Perfect Smile</span></span>
+          <span class="line-mask"><span class="hl block text-lime font-normal">Save 20%</span></span>
+          <span class="line-mask"><span class="hl block">on braces systems</span></span>
+        </h1>
+        <p class="hero-fade text-sm sm:text-base text-muted max-w-md font-light">Modern dental care designed around your comfort and confidence.</p>
+        <a href="#consult" class="hero-fade inline-flex px-7 py-3 rounded-full border border-black text-xs font-semibold uppercase tracking-wider hover:bg-lime hover:border-lime transition">Book an Appointment</a>
+      </div>
+      <div class="flex gap-3 mt-2 lg:mt-12">
+        <div class="thumb ph w-[88px] h-[110px] rounded-2xl" style="--a:#e9dfd6;--b:#cfc3b8"></div>
+        <div class="thumb ph w-[88px] h-[110px] rounded-2xl" style="--a:#e0a88a;--b:#9c5a3c"></div>
+      </div>
+    </div>
+    <div class="lg:col-span-6 order-1 lg:order-2">
+      <div id="heroImg" class="ph w-full h-[380px] sm:h-[460px] lg:h-[520px] rounded-3xl" style="--a:#e8b9a0;--b:#a8644a"></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO + BENTO -->
+<section class="max-w-7xl mx-auto px-6 py-14 md:py-20" id="services">
+  <h2 class="statement max-w-3xl mx-auto text-center text-2xl sm:text-3xl md:text-4xl font-light leading-snug mb-12 md:mb-16" data-words="DentalMed is a comfortable space where your smile comes first and patient health matters most"></h2>
+  <div class="grid grid-cols-2 md:grid-cols-5 grid-flow-dense gap-3 md:gap-4 auto-rows-[150px] md:auto-rows-[180px]" id="bento">
+    <a href="#prices" class="bt group rounded-3xl bg-card p-5 flex flex-col justify-between hover:bg-limeSoft/50 transition"><span class="arrow self-end">↗</span><span class="text-xs font-semibold uppercase tracking-wider">Surgery</span></a>
+    <a href="#offers" class="bt group relative row-span-2 rounded-3xl overflow-hidden ph" style="background-image:url(assets/services-whitening-zoom4.jpg);background-size:cover;background-position:50% 50%"><span class="arrow absolute top-4 right-4">↗</span><span class="absolute bottom-4 left-4 bg-white/95 px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider">Whitening ZOOM 4</span></a>
+    <a href="#prices" class="bt group rounded-3xl bg-card p-5 flex flex-col justify-between hover:bg-limeSoft/50 transition"><span class="arrow self-end">↗</span><span class="text-xs font-semibold uppercase tracking-wider">Veneers &amp; Crowns</span></a>
+    <a href="#prices" class="bt group relative col-span-2 rounded-3xl overflow-hidden ph" style="background-image:url(assets/services-oral-hygiene.jpg);background-size:cover;background-position:60% 62%"><span class="arrow absolute top-4 right-4">↗</span><span class="absolute bottom-4 left-4 bg-white/95 px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider">Oral Hygiene</span></a>
+    <a href="#prices" class="bt group rounded-3xl bg-card p-5 flex flex-col justify-between hover:bg-limeSoft/50 transition"><span class="arrow self-end">↗</span><span class="text-xs font-semibold uppercase tracking-wider">Orthodontics</span></a>
+    <a href="#prices" class="bt group rounded-3xl bg-card p-5 flex flex-col justify-between hover:bg-limeSoft/50 transition"><span class="arrow self-end">↗</span><span class="text-xs font-semibold uppercase tracking-wider">Dental Care</span></a>
+    <a href="#prices" class="bt group rounded-3xl bg-[#dfe6f7] p-5 flex flex-col justify-between"><span class="arrow self-end">↗</span><span class="text-xs font-semibold uppercase tracking-wider">Prosthetics</span></a>
+    <a href="#prices" class="bt group col-span-2 md:col-span-1 rounded-3xl bg-card p-5 flex flex-col justify-between hover:bg-limeSoft/50 transition"><span class="arrow self-end">↗</span><span class="text-xs font-semibold uppercase tracking-wider">Implants</span></a>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="max-w-7xl mx-auto px-6 py-14 md:py-20" id="stats">
+  <h2 class="text-center text-2xl sm:text-3xl md:text-4xl font-light mb-12 md:mb-16">We Create Smiles That <span class="text-lime font-normal">Change Lives</span></h2>
+  <div class="grid md:grid-cols-12 gap-10 items-center">
+    <div class="md:col-span-4 flex justify-center md:justify-start"><div class="flex -space-x-4" id="avatars">
+      <div class="av ph w-20 h-20 md:w-24 md:h-24 rounded-full shadow-sm border-2 border-white" style="--a:#f2c9b1;--b:#b06a4b"></div>
+      <div class="av ph w-20 h-20 md:w-24 md:h-24 rounded-full shadow-sm border-2 border-white" style="--a:#ecd0c4;--b:#9a5946"></div>
+      <div class="av ph w-20 h-20 md:w-24 md:h-24 rounded-full shadow-sm border-2 border-white" style="--a:#e6b98f;--b:#a9733f"></div></div></div>
+    <div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-y-10 gap-x-6" id="statGrid">
+      <div class="st"><p class="text-3xl sm:text-4xl font-light"><b class="font-light cnt" data-n="89" data-s="%">0</b></p><p class="text-xs text-muted mt-1.5">Patient satisfaction across all treatments</p></div>
+      <div class="st"><p class="text-3xl sm:text-4xl font-light"><b class="font-light cnt" data-n="4.9" data-s="/5" data-d="1">0</b></p><p class="text-xs text-muted mt-1.5">Average rating on independent review platforms</p></div>
+      <div class="st"><p class="text-3xl sm:text-4xl font-light"><b class="font-light cnt" data-n="17" data-s="+">0</b></p><p class="text-xs text-muted mt-1.5">Years of clinical excellence in dentistry</p></div>
+      <div class="st"><p class="text-3xl sm:text-4xl font-light"><b class="font-light cnt" data-n="15" data-s="+">0</b></p><p class="text-xs text-muted mt-1.5">Certified dental specialists &amp; surgeons</p></div>
+      <div class="st"><p class="text-3xl sm:text-4xl font-light"><b class="font-light cnt" data-n="92" data-s="%">0</b></p><p class="text-xs text-muted mt-1.5">Returning patients &amp; family referrals</p></div>
+      <div class="st"><p class="text-3xl sm:text-4xl font-light"><b class="font-light cnt" data-n="2023" data-s="">0</b></p><p class="text-xs text-muted mt-1.5">Best Dental Clinic Award winner</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="max-w-7xl mx-auto px-6 py-14 md:py-20" id="doctors">
+  <div class="flex items-center justify-between mb-8">
+    <h2 class="text-2xl sm:text-3xl md:text-4xl font-light">Meet Our Specialists</h2>
+    <div class="flex gap-2"><button class="car-prev w-10 h-10 rounded-full border border-line hover:bg-surface" data-t="docs">←</button><button class="car-next w-10 h-10 rounded-full bg-lime" data-t="docs">→</button></div>
+  </div>
+  <div id="docs" class="flex gap-3 md:gap-4 overflow-x-auto no-sb snap-x snap-mandatory pb-2"></div>
+</section>
+
+<!-- PRICES -->
+<section class="max-w-5xl mx-auto px-6 py-14 md:py-20" id="prices">
+  <h2 class="text-center text-2xl sm:text-3xl md:text-4xl font-light mb-10">Prices</h2>
+  <div id="priceList" class="border-t border-black/70"></div>
+  <div class="text-center mt-8"><a href="#consult" class="inline-block px-6 py-2 rounded-full bg-lime text-[11px] font-semibold uppercase tracking-wider">View all</a></div>
+</section>
+
+<!-- OFFERS -->
+<section class="max-w-5xl mx-auto px-6 py-14 md:py-20" id="offers">
+  <div class="flex items-center justify-between mb-10">
+    <h2 class="text-2xl sm:text-3xl md:text-4xl font-light mx-auto pl-20">Special Offers</h2>
+    <div class="flex gap-2"><button id="offPrev" class="w-10 h-10 rounded-full border border-line hover:bg-surface">←</button><button id="offNext" class="w-10 h-10 rounded-full bg-lime">→</button></div>
+  </div>
+  <div id="offStack" class="relative h-[460px] sm:h-[340px] mt-8"></div>
+  <div id="offDots" class="flex justify-center gap-2 mt-6"></div>
+</section>
+
+<!-- ARTICLES -->
+<section class="max-w-7xl mx-auto px-6 py-14 md:py-20" id="articles">
+  <div class="grid md:grid-cols-12 gap-10 items-center">
+    <h2 id="artTitle" class="md:col-span-5 text-3xl md:text-4xl font-light leading-tight">Useful articles<br>from the specialists<br>at <span class="text-lime">DentalMed</span> clinic</h2>
+    <div class="md:col-span-7 grid grid-cols-2 gap-3 md:gap-4 h-[520px] md:h-[600px] overflow-hidden rounded-3xl" id="artCols" style="-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)"></div>
+  </div>
+</section>
+
+<!-- STATEMENT 2 -->
+<section class="max-w-4xl mx-auto px-6 py-14 md:py-20">
+  <p class="statement text-center text-2xl sm:text-3xl font-light leading-snug" data-words="DentalMed are the best specialists in anxiety-free dental treatment, we use every method from sedation to treatment under sleep"></p>
+</section>
+
+<!-- REVIEWS -->
+<section class="max-w-7xl mx-auto px-6 py-14 md:py-20" id="reviews">
+  <div class="flex items-center justify-between mb-8">
+    <h2 class="text-2xl sm:text-3xl md:text-4xl font-light mx-auto pl-20">Reviews</h2>
+    <div class="flex gap-2"><button class="car-prev w-10 h-10 rounded-full border border-line hover:bg-surface" data-t="revs">←</button><button class="car-next w-10 h-10 rounded-full bg-lime" data-t="revs">→</button></div>
+  </div>
+  <div id="revs" class="flex gap-3 md:gap-4 overflow-x-auto no-sb snap-x snap-mandatory pb-2"></div>
+</section>
+
+<!-- CONSULT -->
+<section class="max-w-6xl mx-auto px-6 py-14 md:py-20" id="consult">
+  <div class="grid md:grid-cols-2 gap-10 items-center">
+    <div><h2 class="text-3xl md:text-4xl font-light leading-tight">Get a <span class="text-lime">free</span><br><span class="text-lime">consultation</span></h2>
+    <p class="text-xs text-muted mt-4 max-w-xs">Leave a request and our coordinator will call you back within 15 minutes.</p></div>
+    <form id="form" class="space-y-3">
+      <input required placeholder="Your name" class="fm w-full rounded-full border border-line px-6 py-3 text-xs text-center focus:outline-none focus:border-black">
+      <input required placeholder="Phone number" class="fm w-full rounded-full border border-line px-6 py-3 text-xs text-center focus:outline-none focus:border-black">
+      <div class="fm relative"><select required class="w-full appearance-none rounded-full border border-line bg-white px-6 py-3 text-xs text-center focus:outline-none focus:border-black"><option value="" selected disabled>Choose a service</option><option>Consultation</option><option>Surgery</option><option>Veneers &amp; Crowns</option><option>Oral Hygiene</option><option>Orthodontics</option><option>Dental Care</option><option>Prosthetics</option><option>Implants</option><option>Teeth Whitening ZOOM 4</option></select><span class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-xs">▾</span></div>
+      <button type="submit" class="fm block w-full rounded-full bg-lime py-3.5 text-xs font-semibold uppercase tracking-wider hover:brightness-95 transition" id="sendBtn">Submit request</button>
+      <p class="fm text-[10px] text-muted text-center">By submitting you agree to our privacy policy.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="max-w-7xl mx-auto px-6 py-10 border-t border-line flex flex-wrap justify-between gap-4 text-xs text-muted">
+  <div><img src="assets/logo.png" alt="Kayan Dental Center" class="h-16 w-auto mix-blend-multiply"><p class="mt-2">© 2026 All rights reserved</p></div>
+  <a href="#" class="self-end">Privacy policy</a>
+</footer>
+
+<script>
+/* Optional: put real image URLs here (hosted on your own site / data URIs) */
+const IMG={hero:'assets/hero.jpg',thumbs:['assets/hero-thumb-1.jpg','assets/hero-thumb-2.jpg'],docs:[],articles:[],offers:[]};
+
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const pal=[['#e3d3c4','#8a6a52'],['#ecc7bb','#a0584a'],['#d6c9bd','#6f5a4a'],['#f0d4c2','#b4755a'],['#cfd8cc','#6a8068'],['#e6cfd2','#a15f6e']];
+const ph=(i,cls='')=>`style="--a:${pal[i%6][0]};--b:${pal[i%6][1]}"`;
+
+/* Doctors */
+const docs=[['Artur Malsagov','Orthodontist'],['Yana Prokofieva','Therapist'],['Yuri Borodin','Implantologist'],['Diana Makarova','Hygienist'],['Marina Lapina','Pediatric dentist'],['Oleg Savin','Surgeon']];
+$('#docs').innerHTML=docs.map((d,i)=>`<div class="dc snap-start shrink-0 w-[220px] sm:w-[250px] h-[340px] sm:h-[370px] rounded-2xl overflow-hidden ph relative" ${ph(i)}>
+<div class="absolute inset-x-2 bottom-2 bg-white/95 rounded-xl px-3 py-2"><p class="text-[10px] font-semibold uppercase tracking-wider">${d[0]}</p><p class="text-[10px] text-muted">${d[1]}</p></div></div>`).join('');
+
+/* Prices */
+const prices=[['Dental treatment',[['Consultation','Free'],['Filling','from £120'],['Root canal','from £380']]],['Oral hygiene',[['Ultrasonic cleaning','£95'],['Air Flow','£110']]],['Surgery',[['Simple extraction','from £140'],['Wisdom tooth','from £260']]],['Whitening',[['ZOOM 4 session','£390'],['Home kit','£180']]]];
+$('#priceList').innerHTML=prices.map(p=>`<div class="price-row pr border-b border-line"><button class="w-full flex items-center justify-between py-5 text-[11px] font-semibold uppercase tracking-wider text-left">${p[0]}<span class="chev w-7 h-7 rounded-full bg-surface flex items-center justify-center">→</span></button>
+<div class="price-body"><div class="overflow-hidden"><ul class="pb-5 space-y-2 text-sm">${p[1].map(r=>`<li class="flex justify-between border-b border-dashed border-line pb-2"><span>${r[0]}</span><b class="font-semibold">${r[1]}</b></li>`).join('')}</ul></div></div></div>`).join('');
+$$('.price-row button').forEach(b=>b.onclick=()=>{const r=b.parentElement,o=r.classList.contains('open');$$('.price-row').forEach(x=>x.classList.remove('open'));if(!o)r.classList.add('open')});
+
+/* Offers (multiple cards) */
+const offers=[['Teeth whitening ZOOM 4','Safe, effective whitening in a single 60-minute visit. Up to 8 shades lighter.','30 min','£390','until 31.12'],['Free first consultation','Full check-up, 3D scan and a personal treatment plan at no cost.','45 min','Free','all month'],['Clear aligners','Invisible smile correction with digital planning from the first visit.','12 mo','from £2,400','until 15.01'],['Professional hygiene','Ultrasonic cleaning, Air Flow polishing and fluoride in one session.','50 min','£110','until 28.02']];
+$('#offStack').innerHTML=offers.map((o,i)=>`<div class="oc absolute inset-x-0 top-0 h-[400px] sm:h-[300px] rounded-3xl bg-[#e4e2e1] border border-line p-6 sm:p-10 flex flex-col sm:flex-row gap-6 overflow-hidden" style="transform-origin:50% 0">
+<div class="flex-1 flex flex-col justify-center"><h3 class="text-2xl sm:text-3xl font-light leading-tight">${o[0]}</h3><p class="text-xs text-muted mt-3 max-w-xs">${o[1]}</p><a href="#consult" class="mt-5 self-start px-6 py-2 rounded-full border border-black text-[11px] font-semibold uppercase tracking-wider hover:bg-lime hover:border-lime transition">Details</a></div>
+<div class="relative sm:w-[45%] h-40 sm:h-auto rounded-2xl ph" ${ph(i+1)}><span class="absolute top-3 right-3 bg-white rounded-full px-3 py-1 text-[10px]">${o[2]}</span><span class="absolute left-3 top-1/2 bg-white rounded-full px-3 py-1 text-[10px]">${o[3]}</span><span class="absolute bottom-3 right-3 bg-white rounded-full px-3 py-1 text-[10px]">${o[4]}</span></div></div>`).join('');
+const OFFIMG=['assets/offer-whitening-zoom4.jpg', 'assets/offer-consultation.jpg', 'assets/offer-clear-aligners.jpg', 'assets/offer-hygiene.jpg'],OFFPOS=['60% 40%', '45% 30%', '50% 50%', '55% 38%'];$$('#offStack .ph').forEach((e,i)=>{e.style.backgroundImage='url('+OFFIMG[i]+')';e.style.backgroundSize='cover';e.style.backgroundPosition=OFFPOS[i]});
+$('#offDots').innerHTML=offers.map(()=>'<i class="w-2 h-2 rounded-full bg-line block transition-all"></i>').join('');
+
+/* Articles: portrait cards, vertical marquee */
+const arts=['Sensitive teeth','Treatment under sleep','Which brush to choose?','Clear aligners care','Gum health basics','Whitening myths','Kids and first visit','Implants explained','Nutrition for teeth'];
+const colHtml=a=>a.map((t,i)=>`<div class="ac group relative rounded-2xl overflow-hidden ph mb-3 ${i%2?'aspect-[3/4]':'aspect-[3/4.4]'}" ${ph(arts.indexOf(t)+2)}><span class="arrow absolute top-3 right-3 !w-6 !h-6 text-xs">↗</span><span class="absolute bottom-3 left-3 right-3 bg-white/95 rounded-full px-3 py-1.5 text-[10px] font-semibold text-center">${t}</span></div>`).join('');
+$('#artCols').innerHTML=[0,1].map(c=>{const a=arts.filter((_,i)=>i%2===c);return `<div class="col-wrap overflow-hidden"><div class="col-in" data-dir="${c===1?'down':'up'}">${colHtml(a)}${colHtml(a)}</div></div>`}).join('');
+
+/* Reviews: portrait cards */
+const revs=[["Shihab Alzaid", "4 months ago", "The staff were amazing. Everything went smoothly, from registering to processing my insurance. Dr Entisar was incredible. I highly recommend this clinic"], ["rondeen harris", "a year ago", "I must say my experience at Kayan Dental was a really pleasant one. The Dr Motaaz was very patient and kind. He explained the process step by step, allowing me to feel comfortable and secure."], ["atsu !", "a year ago", "She was very friendly she made me feel comfortable when she worked on my teeth and she finished the 3 of us quickly and didn't leave much blood after her work was clean"], ["Abu Ghazi al-Barrak", "2 months ago", "Praise and thanks be to God. I thank Dr. Ayman, may God bless him. His work is beyond amazing; he is very attentive and precise in his treatment, and very skilled. May God reward him abundantly"]];
+$('#revs').innerHTML=revs.map(r=>`<div class="rv snap-start shrink-0 w-[240px] sm:w-[260px] h-[360px] rounded-2xl bg-card p-5 flex flex-col"><p class="text-[10px] font-semibold uppercase tracking-wider">${r[0]}</p><p class="text-[10px] text-muted">${r[1]}</p><div class="text-5xl text-lime leading-none mt-auto mb-2">“</div><p class="text-xs leading-relaxed mb-auto">${r[2]}</p><div class="flex gap-0.5 text-lime text-sm mt-4">★★★★★</div></div>`).join('');
+
+/* Statement word split */
+$$('.statement').forEach(el=>{el.innerHTML=el.dataset.words.split(' ').map(w=>`<span class="word">${w}</span>`).join(' ')});
+
+/* Apply optional images */
+(function(){const set=(el,u)=>{if(u){el.style.backgroundImage=`url(${u})`;el.style.setProperty('--a','transparent');}};
+set($('#heroImg'),IMG.hero);$('#heroImg').style.backgroundPosition='50% 60%';$$('.thumb').forEach((e,i)=>set(e,IMG.thumbs[i]));$$('.dc').forEach((e,i)=>set(e,IMG.docs[i]));$$('.ac').forEach((e,i)=>set(e,IMG.articles[i%IMG.articles.length]));})();
+
+const AVIMG=['assets/avatar-1.jpg', 'assets/avatar-2.jpg', 'assets/avatar-3.jpg'],AVPOS=['52% 30%', '50% 42%', '45% 50%'];$$('.av').forEach((e,i)=>{e.style.backgroundImage='url('+AVIMG[i]+')';e.style.backgroundSize='cover';e.style.backgroundPosition=AVPOS[i]});
+/* Mobile menu */
+$('#mbtn').onclick=()=>$('#mmenu').classList.toggle('hidden');
+$$('#mmenu a').forEach(a=>a.onclick=()=>$('#mmenu').classList.add('hidden'));
+
+/* ============ GSAP ============ */
+gsap.registerPlugin(ScrollTrigger);
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm){
+/* Header + hero intro timeline */
+gsap.from('#hdr',{yPercent:-100,duration:.8,ease:'power3.out'});
+const tl=gsap.timeline({defaults:{ease:'power4.out'},delay:.2});
+tl.from('.hl',{yPercent:110,duration:1.1,stagger:.12})
+  .fromTo('.hero-fade',{y:24,opacity:0},{y:0,opacity:1,duration:.8,stagger:.12,clearProps:'transform,opacity'},'-=.7')
+  .fromTo('#heroImg',{clipPath:'inset(100% 0% 0% 0% round 24px)'},{clipPath:'inset(0% 0% 0% 0% round 24px)',duration:1.3,ease:'expo.out',clearProps:'clipPath'},0.1)
+  .fromTo('#heroImg',{scale:1.2},{scale:1,duration:1.8,ease:'expo.out'},0.1)
+  .fromTo('.thumb',{scale:0,rotate:-12,opacity:0},{scale:1,rotate:0,opacity:1,duration:.8,stagger:.12,ease:'back.out(2)',clearProps:'transform,opacity'},'-=.8');
+gsap.to('#heroImg',{yPercent:6,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+
+/* Word-by-word statements */
+$$('.statement').forEach(s=>gsap.to($$('.word',s),{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:s,start:'top 80%',end:'bottom 45%',scrub:true}}));
+
+/* Bento */
+gsap.fromTo('.bt',{y:60,opacity:0,scale:.92},{y:0,opacity:1,scale:1,duration:.9,stagger:{each:.08,from:'start'},ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'#bento',start:'top 85%'}});
+
+/* Stats: avatars + counters */
+gsap.from('.av',{x:-40,opacity:0,scale:.6,stagger:.15,duration:.8,ease:'back.out(1.8)',scrollTrigger:{trigger:'#stats',start:'top 75%'}});
+gsap.from('.st',{y:40,opacity:0,stagger:.1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'#statGrid',start:'top 85%'}});
+$$('.cnt').forEach(el=>{const n=+el.dataset.n,d=+(el.dataset.d||0),o={v:0};gsap.to(o,{v:n,duration:2,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%',once:true},onUpdate:()=>el.textContent=o.v.toFixed(d)+el.dataset.s})});
+
+/* Doctors */
+gsap.from('.dc',{y:80,opacity:0,rotate:2,stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#docs',start:'top 85%'}});
+
+/* Prices */
+gsap.from('.pr',{x:-50,opacity:0,stagger:.12,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'#priceList',start:'top 85%'}});
+gsap.from('#priceList',{borderTopColor:'transparent',scrollTrigger:{trigger:'#priceList',start:'top 85%'}});
+
+/* Articles marquee (upward, alternating) */
+$$('.col-in').forEach((c,i)=>{const up=c.dataset.dir==='up';
+  gsap.fromTo(c,{yPercent:up?0:-50},{yPercent:up?-50:0,duration:26+i*5,ease:'none',repeat:-1});});
+$$('.col-wrap').forEach(w=>{const c=$('.col-in',w),tw=gsap.getTweensOf(c)[0];w.onmouseenter=()=>gsap.to(tw,{timeScale:0,duration:.6});w.onmouseleave=()=>gsap.to(tw,{timeScale:1,duration:.6});});
+gsap.from('#artTitle',{x:-60,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#articles',start:'top 75%'}});
+gsap.from('#artCols',{opacity:0,y:60,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#articles',start:'top 75%'}});
+
+/* Reviews */
+gsap.from('.rv',{y:70,opacity:0,stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#revs',start:'top 85%'}});
+
+/* Consult */
+gsap.from('#consult h2',{y:50,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#consult',start:'top 75%'}});
+gsap.fromTo('.fm',{y:30,opacity:0},{y:0,opacity:1,stagger:.1,duration:.7,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'#form',start:'top 90%'}});
+
+/* Section titles */
+$$('section h2:not(.statement):not(#artTitle)').forEach(h=>{if(h.closest('#hero'))return;gsap.from(h,{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 88%'}})});
+
+/* Magnetic buttons */
+$$('a.rounded-full,button.rounded-full').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.2,y:(e.clientY-r.top-r.height/2)*.3,duration:.3})});b.addEventListener('mouseleave',()=>gsap.to(b,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}))});
+}
+
+/* Carousels */
+$$('.car-next,.car-prev').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.t);t.scrollBy({left:(b.classList.contains('car-next')?1:-1)*(document.documentElement.dir==='rtl'?-1:1)*(t.firstElementChild.offsetWidth+16),behavior:'smooth'})});
+
+/* Offers stack slider */
+let cur=0;const oc=$$('.oc'),dots=$$('#offDots i'),n=oc.length;
+function lay(first){oc.forEach((c,i)=>{const d=(i-cur+n)%n;gsap.to(c,{y:d*-14+(d?0:0),scale:1-d*.05,opacity:d<3?1-d*.35:0,zIndex:n-d,yPercent:0,duration:first?0:.8,ease:'power3.inOut',filter:d?'brightness(.93)':'none',pointerEvents:d?'none':'auto'})});
+  gsap.set('#offStack',{paddingTop:0});dots.forEach((x,i)=>{x.style.width=i===cur?'24px':'8px';x.style.background=i===cur?'#C9E98B':'#E6E6E4'})}
+oc.forEach(c=>c.style.top='28px');lay(true);
+const go=k=>{cur=(cur+k+n)%n;lay()};let auto=setInterval(()=>go(1),4500);
+$('#offNext').onclick=()=>{go(1);clearInterval(auto)};$('#offPrev').onclick=()=>{go(-1);clearInterval(auto)};
+if(!rm)gsap.from('#offStack',{y:70,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#offers',start:'top 75%'}});
+
+/* Form */
+$('#form').onsubmit=e=>{e.preventDefault();const b=$('#sendBtn');b.textContent='Thank you! We will call you soon';gsap.fromTo(b,{scale:.96},{scale:1,duration:.6,ease:'elastic.out(1,.4)'});e.target.reset()};
+
+/* Arabic / English toggle */
+const AR={"4 months ago": "قبل 4 أشهر", "a year ago": "قبل سنة", "2 months ago": "قبل شهرين", "The staff were amazing. Everything went smoothly, from registering to processing my insurance. Dr Entisar was incredible. I highly recommend this clinic": "كان الموظفون رائعين. سارت كل الأمور بسلاسة، من التسجيل إلى معالجة التأمين. كانت الدكتورة انتصار مذهلة. أنصح بهذه العيادة بشدة", "I must say my experience at Kayan Dental was a really pleasant one. The Dr Motaaz was very patient and kind. He explained the process step by step, allowing me to feel comfortable and secure.": "يجب أن أقول إن تجربتي في كيان للأسنان كانت لطيفة حقًا. كان الدكتور معتز صبورًا ولطيفًا جدًا. شرح لي الإجراء خطوة بخطوة مما جعلني أشعر بالراحة والأمان.", "She was very friendly she made me feel comfortable when she worked on my teeth and she finished the 3 of us quickly and didn't leave much blood after her work was clean": "كانت ودودة جدًا وجعلتني أشعر بالراحة أثناء العمل على أسناني، وأنهت علاجنا نحن الثلاثة بسرعة ولم تترك دمًا كثيرًا وكان عملها نظيفًا", "Praise and thanks be to God. I thank Dr. Ayman, may God bless him. His work is beyond amazing; he is very attentive and precise in his treatment, and very skilled. May God reward him abundantly": "الحمد لله وله الشكر. أشكر الدكتور أيمن بارك الله فيه، عمله رائع جدًا، دقيق ومنتبه في علاجه وماهر للغاية. جزاه الله خيرًا",'Services':'الخدمات','Prices':'الأسعار','Doctors':'الأطباء','Reviews':'آراء المرضى','Articles':'المقالات','245 Harley Street, London':'245 شارع هارلي، لندن','Daily: 09:00 – 21:00':'يوميًا: 09:00 – 21:00',
+'Your Perfect Smile':'ابتسامتك المثالية','Save 20%':'خصم 20%','on braces systems':'على أنظمة التقويم','Modern dental care designed around your comfort and confidence.':'رعاية أسنان حديثة مصممة حول راحتك وثقتك.','Book an Appointment':'احجز موعدًا',
+'Surgery':'الجراحة','Whitening ZOOM 4':'تبييض زوم 4','Veneers & Crowns':'القشور والتيجان','Oral Hygiene':'نظافة الفم','Orthodontics':'تقويم الأسنان','Dental Care':'العناية بالأسنان','Prosthetics':'التركيبات','Implants':'الزراعة',
+'We Create Smiles That':'نصنع ابتسامات','Change Lives':'تغيّر الحياة','Patient satisfaction across all treatments':'رضا المرضى عن جميع العلاجات','Average rating on independent review platforms':'متوسط التقييم على منصات مستقلة','Years of clinical excellence in dentistry':'سنوات من التميز السريري','Certified dental specialists & surgeons':'أخصائيون وجرّاحون معتمدون','Returning patients & family referrals':'مرضى عائدون وترشيحات العائلة','Best Dental Clinic Award winner':'جائزة أفضل عيادة أسنان',
+'Meet Our Specialists':'تعرّف على أخصائيينا','Orthodontist':'أخصائي تقويم','Therapist':'أخصائي علاجي','Implantologist':'أخصائي زراعة','Hygienist':'أخصائي نظافة','Pediatric dentist':'طبيب أسنان أطفال',
+'Dental treatment':'علاج الأسنان','Oral hygiene':'نظافة الفم','Whitening':'التبييض','View all':'عرض الكل','Consultation':'استشارة','Filling':'حشو','Root canal':'علاج العصب','Ultrasonic cleaning':'تنظيف بالموجات فوق الصوتية','Air Flow':'إيرفلو','Simple extraction':'خلع بسيط','Wisdom tooth':'ضرس العقل','ZOOM 4 session':'جلسة زوم 4','Home kit':'طقم منزلي','Free':'مجانًا','from £120':'من £120','from £380':'من £380','from £140':'من £140','from £260':'من £260',
+'Special Offers':'العروض الخاصة','Teeth whitening ZOOM 4':'تبييض الأسنان زوم 4','Safe, effective whitening in a single 60-minute visit. Up to 8 shades lighter.':'تبييض آمن وفعّال في زيارة واحدة مدتها 60 دقيقة، حتى 8 درجات أفتح.','Free first consultation':'أول استشارة مجانية','Full check-up, 3D scan and a personal treatment plan at no cost.':'فحص شامل وأشعة ثلاثية الأبعاد وخطة علاج شخصية دون مقابل.','Clear aligners':'التقويم الشفاف','Invisible smile correction with digital planning from the first visit.':'تصحيح غير مرئي للابتسامة بتخطيط رقمي من الزيارة الأولى.','Professional hygiene':'تنظيف احترافي','Ultrasonic cleaning, Air Flow polishing and fluoride in one session.':'تنظيف بالموجات وتلميع إيرفلو وفلورايد في جلسة واحدة.','Details':'التفاصيل','30 min':'30 دقيقة','45 min':'45 دقيقة','12 mo':'12 شهرًا','50 min':'50 دقيقة','from £2,400':'من £2,400','until 31.12':'حتى 31.12','all month':'طوال الشهر','until 15.01':'حتى 15.01','until 28.02':'حتى 28.02',
+'Useful articles':'مقالات مفيدة','from the specialists':'من أخصائيي','at':'عيادة','clinic':'للأسنان','Sensitive teeth':'حساسية الأسنان','Treatment under sleep':'العلاج تحت التخدير','Which brush to choose?':'أي فرشاة أختار؟','Clear aligners care':'العناية بالتقويم الشفاف','Gum health basics':'أساسيات صحة اللثة','Whitening myths':'خرافات التبييض','Kids and first visit':'الأطفال والزيارة الأولى','Implants explained':'الزراعة بالتفصيل','Nutrition for teeth':'التغذية وصحة الأسنان',
+'32 y.o.':'32 سنة','28 y.o.':'28 سنة','41 y.o.':'41 سنة','35 y.o.':'35 سنة','30 y.o.':'30 سنة','Very comfortable clinic with modern equipment. Doctors are professional and attentive, explained everything clearly.':'عيادة مريحة جدًا بمعدات حديثة. الأطباء محترفون ومتفهمون وشرحوا كل شيء بوضوح.','Wonderful experience with the aligners. Everything was fast and without any pain. Highly recommend.':'تجربة رائعة مع التقويم الشفاف. كل شيء كان سريعًا وبلا ألم. أنصح بها بشدة.','Perfect service, lovely atmosphere. The hygienist was gentle and thorough. I now visit twice a year.':'خدمة ممتازة وأجواء لطيفة. كان أخصائي النظافة لطيفًا ودقيقًا. أزورهم الآن مرتين في السنة.','Fast and careful treatment. The specialist suggested the best option for my case, no pressure at all.':'علاج سريع ودقيق. اقترح الأخصائي أفضل خيار لحالتي دون أي ضغط.','Treatment under sedation changed everything for me. No fear, no discomfort, great team.':'العلاج تحت التخدير غيّر كل شيء بالنسبة لي. لا خوف ولا انزعاج، وفريق رائع.',
+'Get a':'احصل على','free':'استشارة','consultation':'مجانية','Leave a request and our coordinator will call you back within 15 minutes.':'اترك طلبك وسيتصل بك منسقنا خلال 15 دقيقة.','Your name':'الاسم','Phone number':'رقم الهاتف','Choose a service':'اختر الخدمة','Teeth Whitening ZOOM 4':'تبييض الأسنان زوم 4','Submit request':'إرسال الطلب','By submitting you agree to our privacy policy.':'بإرسال الطلب فإنك توافق على سياسة الخصوصية.','© 2026 All rights reserved':'© 2026 جميع الحقوق محفوظة','Privacy policy':'سياسة الخصوصية'};
+const AR_ST=['عيادتنا هي مساحتك المريحة حيث تأتي ابتسامتك أولًا وصحة المرضى هي الأهم','أفضل الأخصائيين في علاج الأسنان دون قلق، نستخدم كل الطرق من التخدير الواعي إلى العلاج تحت النوم'];
+function setLang(a){
+ document.documentElement.lang=a?'ar':'en';document.documentElement.dir=a?'rtl':'ltr';
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(n=>{const p=n.parentElement;if(!p||/SCRIPT|STYLE/.test(p.tagName)||p.classList.contains('word')||p.closest('.cnt')||p.id==='lang')return;
+  if(n._o===undefined){const t=n.nodeValue.trim();if(!AR[t])return;n._o=n.nodeValue;n._t=t}
+  n.nodeValue=a?n._o.replace(n._t,AR[n._t]):n._o});
+ $$('[placeholder]').forEach(e=>{e._p=e._p||e.placeholder;e.placeholder=a?(AR[e._p]||e._p):e._p});
+ $$('.statement').forEach((s,i)=>{const sp=$$('.word',s),src=(a?AR_ST[i]:s.dataset.words).split(' '),per=Math.ceil(src.length/sp.length);sp.forEach((x,j)=>x.textContent=src.slice(j*per,(j+1)*per).join(' '))});
+ $('#lang').textContent=a?'EN':'عربي';
+ if(window.ScrollTrigger)ScrollTrigger.refresh();
+}
+$('#lang').onclick=()=>setLang(document.documentElement.dir!=='rtl');
+</script>
+</body>
+</html>
